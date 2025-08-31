@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message input</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: url("img/back.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #d1a618;
+    }
+
+  .container {
+      width: 400px;
+      background:gray;
+      opacity: 90%;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+
+    textarea {
+      width: 95%;
+      height: 120px;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #30363d;
+      border-radius: 5px;
+      resize: none;
+      background: #161b22;
+      opacity: 100;
+      color: #c9d1d9;
+    }
+
+    #charCount {
+      text-align: center;
+      margin: 8px 0;
+      font-size: 14px;
+      color: #d1a018;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #2d2d21;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: #e0b117; /* blue progress */
+      transition: width 0.2s ease;
+    }
+
+    .warning {
+      color: #f85149 !important; /* red text when over limit */
+      font-weight: bold;
+    }
+
+    .progress.warning {
+      background: #f85149; /* red progress bar when over limit */
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Type Your Message</h2>
+    <textarea id="textArea" placeholder="Type something..."></textarea>
+    <div id="charCount">0 / 200 characters</div>
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+  </div>
+
+  <script>
+    const textArea = document.getElementById("textArea");
+    const charCount = document.getElementById("charCount");
+    const progress = document.getElementById("progress");
+    const maxChars = 200;
+
+    textArea.addEventListener("input", () => {
+      let length = textArea.value.length;
+      let percent = (length / maxChars) * 100;
+
+      charCount.textContent = `${length} / ${maxChars} characters`;
+
+      // Update progress bar width
+      progress.style.width = percent + "%";
+
+      // Add warning if limit exceeded
+      if (length > maxChars) {
+        charCount.classList.add("warning");
+        progress.classList.add("warning");
+      } else {
+        charCount.classList.remove("warning");
+        progress.classList.remove("warning");
+      }
+    });
+  </script>
+</body>
+</html>
